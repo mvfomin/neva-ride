@@ -146,3 +146,111 @@ section img {
         grid-template-columns: 3fr 2fr;
     }
 }
+
+
+
+
+
+
+
+
+
+
+
+
+@media (min-width: 51.25em) {
+    body {
+        width: 100%;
+        margin: 20px auto;
+    }
+    header {
+        display: grid;
+        grid-template-rows: auto;
+        grid-template-columns: 2fr 1fr 1fr;
+        gap: 10px;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+    }
+    header img {
+        margin: 0 auto;
+    }
+
+    header nav {
+        grid-row: 2 / 3;
+        grid-column: 1 / span 2;
+    }
+    header nav ul {
+        display: flex;
+        flex-direction: row;
+        justify-content: flex-start;
+    }
+    nav ul {
+        width: 100%;
+        /*display: flex;
+        flex-direction: row;
+        justify-content: space-around;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 20px;*/
+        margin: 0;
+        padding: 0;
+    }
+
+    nav li {
+        width: auto;
+        white-space: nowrap;
+    }
+
+    nav a {
+        max-width: 100%;
+    }
+    .phone-left {
+        grid-column: 3 / -1;
+    }
+    header a.phone-left {
+        text-align: center;
+        margin: 0;
+        display: block;
+        padding: 1em 1em;
+        border-radius: 10px;
+        background-color: #ff9900;
+        font-weight: bold;
+    }
+.hero {
+    margin-top: 10px;
+    position: relative;
+    color: black;
+    padding: .5em .3em;
+    border-radius: 15px;
+    font-size: 1.5rem;
+    overflow: hidden; /* чтобы фон не вылезал за закруглённые углы */
+    z-index: 1;
+    /*text-transform: uppercase;*/
+}
+.hero {
+    font-size: 1em;
+    font-weight: bold;
+    color: #0007ff;
+    padding: 20px;
+}
+.hero .btn {
+    width: 30%;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url(../images/background.jpg);
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center top;
+    opacity: 0.5;
+    z-index: -1;
+    
+}
+.hero img {
+    display: none;
+}
+}

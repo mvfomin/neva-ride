@@ -3,10 +3,11 @@
 }
 
 html {
-    width: 98%;
+    
 }
 
 body {
+    max-width: 75rem;
     font-family: system-ui, -apple-system, sans-serif;
     margin: 0 auto;
     padding: 5px 10px 1px 10px;
@@ -15,66 +16,84 @@ body {
 a {
     text-decoration: none;
 }
+
+
 /* Header */
 header {
-    display: inline-flex;
-    flex-direction: row;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 100%;
+    border-bottom: 1px solid #0007ff;
+}
+
+header .logo {
     margin: 0 auto;
-    border-bottom: 1px solid;
 }
 
-
-/* Header Navigation */
-header nav ul {
-    display: inline-block;
-    list-style: none;
+/*------------------ Порядок вывода flex-элементов в шапке --------------------------*/
+.logo {
+    order: 1;
+}
+.phone-left {
+    order: 2;
+}
+nav {
+    order: 3;
+}
+/*-----------------------------------------------------------------------------------*/
+nav ul {
+    display: flex;
+    flex-direction: row;
+    gap: 5px;
+    flex-wrap: wrap;
     padding: 0;
+    margin-top: 1em;
 }
 
-ul li a {
-    text-decoration: none;
-}
-
-header a {
+nav li {
+    list-style: none;
     margin: 0 auto;
 }
 
 nav a {
-    display: block;
-    padding: 0.5em 0.5em;
     border-radius: 5px;
-    margin: .5em;
     background-color: #ff9900;
     font-weight: bold;
+    padding: 10px;
+    margin: auto;
 }
-
-header a.phone-left {
-    /*align-self: center;*/
-    margin: 0;
-    display: block;
-    padding: 1em 1em;
-    border-radius: 10px;
-    background-color: #ff9900;
-    font-weight: bold;
-}
-header a.logo {
-    display: inline-flex;
-}
-a:not(.logo):hover,
-a:not(.logo):focus-visible
-{
+nav a:hover,
+nav a:focus-visible,
+.phone-left a:hover,
+.phone-left a:focus-visible {
     background-color: #0007ff;
     color: #ff9900;
+}
+.phone-left {
+    display: flex;
+    flex-direction: row;
+    /*gap: 10px;*/
+    justify-content: center;
+    width: 100%;
+    order: 1;
+}
+.phone-left a {
+    display: block;
+    margin-top: 10px;
+    padding: 15px;
+    border-radius: 5px;
+    font-weight: bold;
+    background-color: #ff9900;
+    text-align: center;
 }
 
 /* Main */
 .btn {
     display: block;
     border-radius: 15px;
-    padding: 1.2em 1.2em;
+    padding: 1.5em 1.2em;
+    justify-content: center;
     font-weight: bold;
     text-align: center;
     background-color: #ff9900;
@@ -129,22 +148,18 @@ main section {
     padding-bottom: 15px;
 }
 .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    /*grid-template-rows: 2;*/
     border: 1px solid #ff9900;
     border-radius: 15px;
-    margin-bottom: 10px;
+    /*margin-bottom: 10px;*/
     padding: 15px;
 
 }
 
 .card-grid h3 {
     text-align: center;
-}
-
-.popular .card-grid {
-
-}
-
-.routes {
 }
 
 
@@ -155,3 +170,4 @@ img {
 }
 
 /* Footer */
+
