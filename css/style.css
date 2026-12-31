@@ -100,6 +100,35 @@ nav a:focus-visible,
     text-align: center;
 }
 
+@media (min-width: 51.25em) {
+    header {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(75px, 1fr));
+        grid-template-rows: repeat(2, minmax(75px, 1fr));
+        justify-content: center;
+        align-items: center;
+        margin: 10px;
+    }
+    .logo {
+        grid-column: 1 / 2;
+    }
+    nav {
+        grid-column: 1 / -1;
+        grid-row: 2 / -1;
+        margin-left: auto;
+        margin-right: auto;
+        text-align: left;
+        justify-self: start;
+    }
+    header nav ul {
+        justify-content: center;
+    }
+    .phone-left {
+        grid-column: 3 / -1;
+        padding: 0.75em 1.25em;
+    }
+}
+
 /* Main */
 .btn {
     display: block;
@@ -131,6 +160,51 @@ h2 {
     text-transform: uppercase;
     text-shadow: 1px 1px 2px grey;
 }
+@media (min-width: 51.25em) {
+    .hero {
+        position: relative;
+        margin-bottom: 5px;
+        border-bottom: none;
+        margin-top: 5px;
+        padding: 10px;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(15em, 1fr));
+        grid-template-rows: repeat(3, minmax(70px, 100px));
+        justify-content: center;
+        align-items: center;
+    }
+    .hero h1 {
+        grid-column: 1 / span 2;
+        grid-row: 1 / 2;
+    }
+    .hero p {
+        grid-row: 2 / 3;
+        grid-column: 1 / span 2;
+        max-width: 50ch;
+    }
+    .hero .btn {
+        grid-column: 1 / 2;
+        grid-row: 3 / 4;
+        width: 250px;
+        height: 70px;
+    }
+    .hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image: url(../images/background.jpg);
+        background-size: auto;
+        border-radius: 15px;
+        background-size: cover;
+        background-repeat: no-repeat;
+        background-position: center top;
+        opacity: 0.3;
+        z-index: -1;
+    }
+    .hero img {
+        display: none;
+    }
+}
 
 .popular,
 .features,
@@ -138,17 +212,7 @@ h2 {
     display: grid;
     gap: 10px;
 }
-/*.hero h1::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background-image: url(../images/background.jpg);
-    background-size: cover;
-    background-repeat: no-repeat;
-    background-position: center top;
-    opacity: 0.5;
-    z-index: -1;
-}*/
+
 .features h2 {
     text-transform: uppercase;
 }
