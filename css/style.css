@@ -113,6 +113,7 @@ nav a:focus-visible,
 
 h2 {
     text-transform: uppercase;
+    text-shadow: 1px 1px 2px grey;
 }
 .hero {
     border-bottom: 1px solid;
@@ -128,8 +129,15 @@ h2 {
     overflow: hidden; /* чтобы фон не вылезал за закруглённые углы */
     z-index: 1;
     text-transform: uppercase;
+    text-shadow: 1px 1px 2px grey;
 }
 
+.popular,
+.features,
+.routes {
+    display: grid;
+    gap: 10px;
+}
 /*.hero h1::before {
     content: "";
     position: absolute;
@@ -162,11 +170,13 @@ main section {
 .card-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: 5px;
     /*grid-template-rows: 2;*/
     border: 1px solid #ff9900;
     border-radius: 15px;
     /*margin-bottom: 10px;*/
     padding: 15px;
+    box-shadow: 3px 3px 2px grey;
 
 }
 
@@ -182,4 +192,13 @@ img {
 }
 
 /* Footer */
+footer {
+    text-align: center;
+}
+.small {
+    font-size: small;
+}
 
+.address {
+    font-weight: bold;
+}
